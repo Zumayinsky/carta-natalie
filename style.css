@@ -1,0 +1,37 @@
+body {
+    margin: 0; padding: 0; height: 100vh;
+    background: linear-gradient(-45deg, #fff5f5, #fed7d7, #feb2b2);
+    font-family: 'Montserrat', sans-serif; overflow: hidden; transition: 1.5s;
+}
+.full-center { display: flex; align-items: center; justify-content: center; height: 100vh; width: 100%; position: relative; z-index: 10; }
+.container {
+    background: rgba(255,255,255,0.95); padding: 30px; border-radius: 20px; border: 2px solid #f56565;
+    width: 85%; max-width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.titulo-lindo { font-family: 'Pacifico', cursive; color: #d53f8c; margin-bottom: 15px; }
+.emoji-caida { position: fixed; top: -50px; font-size: 2rem; z-index: 1; animation: caer linear infinite; }
+@keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* Ajuste de botones */
+.btn { 
+    padding: 12px 25px; border: none; border-radius: 50px; cursor: pointer; 
+    background: #f56565; color: white; font-weight: bold; margin-top: 10px; 
+    width: 100%; transition: 0.3s; box-sizing: border-box;
+}
+.botones-container { 
+    display: flex; justify-content: center; gap: 10px; margin-top: 20px; 
+    height: 55px; align-items: center; 
+}
+.btn-si, .btn-no { 
+    width: 100px !important; /* Tamaño fijo para que no se estiren */
+    margin-top: 0; 
+}
+.btn-si { background: #48bb78; }
+.btn-no { background: #e53e3e; }
+
+.ticket { border: 2px dashed #f56565; padding: 15px; margin-top: 20px; background: white; border-radius: 10px; }
+.btn-juegos { background: #1a1a1a; color: #ffd700; border: 1px solid #ffd700; padding: 10px; width: 100%; border-radius: 10px; margin-top: 10px; cursor: pointer; font-weight: bold; }
+.btn-finalizar { background: #718096; color: white; border: none; padding: 10px; width: 100%; border-radius: 10px; margin-top: 5px; cursor: pointer; }
+.btn-download { background: #3182ce; color: white; border: none; padding: 10px; width: 100%; border-radius: 10px; margin-top: 10px; cursor: pointer; }
+
+.the-end { font-size: 4rem; color: black; font-family: 'Cinzel', serif; margin-bottom: 20px; }

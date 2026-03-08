@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Natalie 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Cinzel:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body id="cuerpo">
+    <audio id="musica-feliz" src="Morat-Cuando_Nadie_Ve.mp3" preload="auto"></audio>
+    <audio id="musica-triste" src="miau-triste.mp3" preload="auto"></audio>
+    <audio id="musica-miau" src="miau-triste.mp3" preload="auto"></audio>
+    <audio id="musica-juegos" src="the hanging three.mp3" preload="auto"></audio>
+
+    <div class="lluvia" id="lluvia-emojis"></div>
+
+    <div id="pantalla-inicio" class="full-center">
+        <div class="container">
+            <h1>¡Feliz San Valentín, Natalie! 🌹</h1>
+            <p>Tengo un detalle para ti</p>
+            <button class="btn" onclick="abrirCarta()">Ver mensaje 💌</button>
+        </div>
+    </div>
+
+    <div id="pantalla-carta" class="full-center" style="display: none;">
+        <div class="container" id="caja-carta">
+            <h2 class="titulo-lindo">Para Natalie... ✨</h2>
+            <div id="texto-carta" class="escritura"></div>
+            <div id="controles-carta" style="display: none; margin-top: 20px;">
+                <button class="btn" onclick="leerPregunta()">Continuar (bajo tu propio riesgo) ⚠️</button>
+                <button class="btn-finalizar" onclick="finalizarTriste()">Finalizar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenido-juego" class="full-center" style="display: none;">
+        <div class="container" id="caja-propuesta">
+            <h1 id="titulo-propuesta">Una propuesta...</h1>
+            <div id="bloque-mensaje">
+                <p id="mensaje">Ya sé que no soy un ALDO DENIGRIS JAJAJA, pero... <br><br><b>¿Aceptarías una salida conmigo por un Starbucks? ☕❤️</b></p>
+                <div class="botones-container" id="botones-si-no">
+                    <button id="btn-si" class="btn btn-si" onclick="aceptar()">¡SÍ! 😍</button>
+                    <button id="btn-no" class="btn btn-no" onmouseover="moverBoton(this)" onclick="rechazar()">No</button>
+                </div>
+            </div>
+
+            <div id="seccion-cupon" style="display: none;">
+                <div id="ticket" class="ticket">
+                    <h3>VALE POR UN STARBUCKS ☕</h3>
+                    <hr>
+                    <p>Para: <b>Natalie</b></p>
+                    <p>Incluye: Tu bebida favorita. ✨</p>
+                </div>
+                <button class="btn-download" onclick="descargarCupon()">Guardar Vale 📲</button>
+                <button class="btn-juegos" onclick="activarModoSinsajo()">Versión Juegos del Hambre 🏹</button>
+                <button class="btn-finalizar" onclick="finalizarTriste()">Finalizar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-final" class="full-center" style="display: none; flex-direction: column;">
+        <h1 class="the-end">THE END</h1>
+        <button class="btn" style="width: 200px; background: black; color: white;" onclick="location.reload()">Reintentar 🔄</button>
+    </div>
+
+    <script>
+        const texto = `Hola Natalie... <br><br>Quería saludarte y decirte que me pareces una chica súper bonita, talentosa y de muy lindos sentimientos. ✨ <br><br>Pienso que te mereces toda la felicidad del mundo, porque personas como tú no se encuentran todos los días. <br><br>Te deseo un feliz 14 de febrero y muchísimo éxito en todos tus planes a futuro y en la vida en general. 😊`;
+
+        let emojis = ['🎸', '✨', '🌸', '☕', '❤️', '🎸'];
+        function crearLluvia() {
+            const lluvia = document.getElementById('lluvia-emojis');
+            lluvia.innerHTML = '';
+            for (let i = 0; i < 20; i++) {
+                const e = document.createElement('div');
+                e.className = 'emoji-caida';
+                e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                lluvia.appendChild(e);
+            }
+        }
+        crearLluvia();
+
+        function abrirCarta() {
+            document.getElementById('pantalla-inicio').style.display = 'none';
+            document.getElementById('pantalla-carta').style.display = 'flex';
+            let i = 0;
+            const elem = document.getElementById('texto-carta');
+            function escribir() {
+                if (i < texto.length) {
+                    if (texto.substr(i, 4) === "<br>") { elem.innerHTML += "<br>"; i += 4; }
+                    else { elem.innerHTML += texto.charAt(i); i++; }
+                    setTimeout(escribir, 40);
+                } else { document.getElementById('controles-carta').style.display = 'block'; }
+            }
+            escribir();
+        }
+
+        function leerPregunta() {
+            document.getElementById('pantalla-carta').style.display = 'none';
+            document.getElementById('contenido-juego').style.display = 'flex';
+        }
+
+        function moverBoton(btn) {
+            const maxX = window.innerWidth - btn.offsetWidth - 20;
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+            btn.style.position = "fixed";
+            btn.style.left = Math.max(10, Math.random() * maxX) + "px";
+            btn.style.top = Math.max(10, Math.random() * maxY) + "px";
+        }
+
+        function aceptar() {
+            document.getElementById('musica-triste').pause();
+            document.getElementById('musica-feliz').play();
+            confetti({ particleCount: 150, spread: 70 });
+            document.getElementById('titulo-propuesta').innerHTML = "¡SABÍA QUE DIRÍAS QUE SÍ! 😍";
+            document.getElementById('bloque-mensaje').style.display = 'none';
+            document.getElementById('seccion-cupon').style.display = 'block';
+        }
+
+        function rechazar() {
+            document.getElementById('musica-triste').play();
+            document.getElementById('titulo-propuesta').innerText = "Vaya... 🥺";
+            document.getElementById('mensaje').innerText = "Me iré a tomar mi Starbucks solito.";
+        }
+
+        function activarModoSinsajo() {
+            document.getElementById('musica-feliz').pause();
+            document.getElementById('musica-juegos').play();
+            document.body.style.background = "linear-gradient(-45deg, #1a1a1a, #4a0404, #922b21)";
+            emojis = ['🏹', '🔥', '🐦', '🌲', '🏹'];
+            crearLluvia();
+            document.getElementById('titulo-propuesta').innerText = "¡DISTRITO 12! 🏹🔥";
+        }
+
+        function finalizarTriste() {
+            document.querySelectorAll('audio').forEach(el => { el.pause(); el.currentTime = 0; });
+            document.getElementById('musica-miau').play();
+            document.body.style.filter = "grayscale(100%)";
+            document.body.style.backgroundColor = "white";
+            document.getElementById('pantalla-inicio').style.display = "none";
+            document.getElementById('pantalla-carta').style.display = "none";
+            document.getElementById('contenido-juego').style.display = "none";
+            document.getElementById('pantalla-final').style.display = "flex";
+        }
+
+        function descargarCupon() {
+            html2canvas(document.getElementById('ticket')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'starbucks-natalie.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
